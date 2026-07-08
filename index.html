@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParaPasCher — Parapharmacie en ligne au Maroc</title>
+    <meta name="description" content="ParaPasCher: Votre parapharmacie en ligne au Maroc. Produits de santé et beauté au meilleur prix.">
+    <meta property="og:title" content="ParaPasCher">
+    <meta property="og:description" content="Votre parapharmacie en ligne au Maroc.">
+    <meta property="og:image" content="">
+    <meta property="og:url" content="http://testserver/">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="http://testserver/">
+
+    <!-- Google Font: Inter (closest Circular alternative via CDN) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+    <style>
+    /* === DESIGN TOKENS (Supabase-Inspired Dark Mode) === */
+    :root {
+        --page-bg:       #171717;
+        --surface:       #1c1c1c;
+        --surface-hover: #222222;
+        --card-bg:       #1e1e1e;
+        --border-subtle: #242424;
+        --border-std:    #2e2e2e;
+        --border-prm:    #363636;
+        --border-light:  #393939;
+        --text-primary:  #fafafa;
+        --text-secondary:#b4b4b4;
+        --text-muted:    #898989;
+        --green:         #3ecf8e;
+        --green-link:    #00c573;
+        --green-border:  rgba(62, 207, 142, 0.3);
+        --glass:         rgba(41, 41, 41, 0.84);
+        --radius-sm:     6px;
+        --radius-md:     8px;
+        --radius-lg:     16px;
+        --radius-pill:   9999px;
+        --font:          'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --mono:          'JetBrains Mono', 'Source Code Pro', Menlo, monospace;
+        --transition:    all 0.2s ease;
+    }
+
+    /* === RESET & BASE === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: var(--font);
+        background: var(--page-bg);
+        color: var(--text-primary);
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; transition: var(--transition); }
+    img { display: block; }
+
+    /* === NAV: TOP BAR === */
+    .nav-top {
+        background: #0f0f0f;
+        border-bottom: 1px solid var(--border-subtle);
+        position: sticky;
+        top: 0;
+        z-index: 200;
+    }
+    .nav-top-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.375rem;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+        color: var(--text-primary);
+        flex-shrink: 0;
+    }
+    .logo-dot { color: var(--green); }
+
+    /* Search */
+    .search-form {
+        flex: 1;
+        max-width: 600px;
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+    .search-form input {
+        width: 100%;
+        height: 42px;
+        padding: 0 1rem;
+        padding-right: 3.5rem;
+        background: #262626;
+        border: 1px solid var(--border-prm);
+        border-radius: var(--radius-pill);
+        font-family: var(--font);
+        font-size: 0.9rem;
+        color: var(--text-primary);
+        outline: none;
+        transition: var(--transition);
+    }
+    .search-form input::placeholder { color: var(--text-muted); }
+    .search-form input:focus {
+        border-color: var(--green);
+        background: #2a2a2a;
+        box-shadow: 0 0 0 3px var(--green-border);
+    }
+    .search-btn {
+        position: absolute;
+        right: 4px;
+        top: 4px;
+        bottom: 4px;
+        width: 38px;
+        border-radius: var(--radius-pill);
+        background: var(--green);
+        border: none;
+        color: #0f0f0f;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+    }
+    .search-btn:hover { background: #5ad9a2; }
+
+    /* Nav Actions */
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; margin-left: auto; }
+    .nav-pill-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 7px 18px;
+        background: transparent;
+        border: 1px solid var(--border-std);
+        border-radius: var(--radius-pill);
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        white-space: nowrap;
+    }
+    .nav-pill-btn:hover { border-color: var(--border-prm); color: var(--text-primary); }
+    .nav-pill-btn.green {
+        background: var(--green);
+        border-color: var(--green);
+        color: #0f0f0f;
+        font-weight: 600;
+    }
+    .nav-pill-btn.green:hover { background: #5ad9a2; }
+
+    /* === NAV: CATEGORY BAR (Amazon-style) === */
+    .nav-cats {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border-subtle);
+        position: sticky;
+        top: 64px;
+        z-index: 190;
+    }
+    .nav-cats-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        gap: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .nav-cats-inner::-webkit-scrollbar { display: none; }
+    .cat-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0 1rem;
+        height: 44px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        border-bottom: 2px solid transparent;
+        white-space: nowrap;
+        transition: var(--transition);
+        flex-shrink: 0;
+    }
+    .cat-nav-link:hover { color: var(--text-primary); border-bottom-color: var(--border-prm); }
+    .cat-nav-link.active { color: var(--green); border-bottom-color: var(--green); }
+    .cat-nav-link svg { opacity: 0.6; }
+    .cat-nav-link.active svg { opacity: 1; color: var(--green); }
+
+    /* === MAIN CONTAINER === */
+    .container {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem;
+        min-height: 60vh;
+    }
+
+    /* === CORE BUTTON === */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 8px 24px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-std);
+        background: transparent;
+        color: var(--text-primary);
+        font-family: var(--font);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    .btn:hover { border-color: var(--border-prm); background: var(--surface-hover); }
+    .btn-primary {
+        background: #0f0f0f;
+        border-color: var(--text-primary);
+        color: var(--text-primary);
+    }
+    .btn-primary:hover { background: #262626; border-color: var(--text-secondary); }
+    .btn-green {
+        background: var(--green);
+        border-color: var(--green);
+        color: #0f0f0f;
+        font-weight: 600;
+    }
+    .btn-green:hover { background: #5ad9a2; border-color: #5ad9a2; }
+    .btn-full { width: 100%; justify-content: center; }
+
+    /* === FOOTER === */
+    .footer {
+        background: #0f0f0f;
+        border-top: 1px solid var(--border-subtle);
+        margin-top: 5rem;
+    }
+    .footer-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        gap: 3rem;
+    }
+    .footer-brand .logo { font-size: 1.25rem; margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; max-width: 260px; }
+    .footer-col h4 {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+        font-family: var(--mono);
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul li a { font-size: 0.875rem; color: var(--text-secondary); }
+    .footer-col ul li a:hover { color: var(--green-link); }
+    .footer-bottom {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 1.5rem 2rem;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* === BADGE === */
+    .badge-sale {
+        position: absolute; top: 0.75rem; right: 0.75rem; z-index: 5;
+        background: #c0392b; color: #fff;
+        padding: 2px 10px; border-radius: var(--radius-pill);
+        font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+    }
+
+    /* === MOBILE NAV TOGGLE === */
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: 1px solid var(--border-std);
+        border-radius: var(--radius-sm);
+        color: var(--text-secondary);
+        padding: 6px 10px;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+    .mobile-search-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text-secondary);
+        cursor: pointer;
+        padding: 6px;
+    }
+
+    @media (max-width: 768px) {
+        .nav-top-inner { padding: 0 1rem; gap: 0.75rem; }
+        .search-form { display: none; }
+        .mobile-search-btn { display: flex; }
+        .mobile-menu-btn { display: flex; align-items: center; gap: 0.25rem; font-size: 0.8rem; }
+        .nav-actions .nav-pill-btn:not(.green) { display: none; }
+        .nav-cats-inner { padding: 0 1rem; }
+        .container { padding: 1.5rem 1rem; }
+        .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .footer-brand { grid-column: 1 / -1; }
+    }
+    </style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="nav-top">
+    <div class="nav-top-inner">
+        <a href="/" class="logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3ecf8e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/><path d="M8 5h4"/><path d="M10 3v4"/></svg>
+            Para<span class="logo-dot">PasCher</span>
+        </a>
+
+        <form class="search-form" action="/" method="GET">
+            <input type="text" name="q" placeholder="Rechercher crème, sérum, shampoing..." value="" id="search-input">
+            <button type="submit" class="search-btn" aria-label="Chercher">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+        </form>
+
+        <button class="mobile-search-btn" onclick="document.getElementById('mobile-search').classList.toggle('open')" aria-label="Rechercher">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <div class="nav-actions">
+            <a href="https://wa.me/212666562026" target="_blank" rel="noopener" class="nav-pill-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                WhatsApp
+            </a>
+            <a href="/" class="nav-pill-btn green">Commander</a>
+        </div>
+    </div>
+    <!-- Mobile Search Bar -->
+    <div id="mobile-search" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease;background:#0f0f0f;border-top:1px solid var(--border-subtle);">
+        <form action="/" method="GET" style="padding:0.75rem 1rem;">
+            <div style="position:relative;">
+                <input type="text" name="q" placeholder="Rechercher..." value="" style="width:100%;height:40px;padding:0 1rem;padding-right:3rem;background:#262626;border:1px solid var(--border-prm);border-radius:var(--radius-pill);color:var(--text-primary);font-family:var(--font);font-size:0.9rem;outline:none;">
+                <button type="submit" style="position:absolute;right:4px;top:4px;bottom:4px;width:34px;border-radius:var(--radius-pill);background:var(--green);border:none;color:#0f0f0f;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</nav>
+
+<!-- CATEGORY NAV BAR -->
+<nav class="nav-cats">
+    <div class="nav-cats-inner">
+        <a href="/" class="cat-nav-link active">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Tout
+        </a>
+        
+        <a href="/?category=accessoires-sante" class="cat-nav-link ">
+            Accessoires santé
+        </a>
+        
+        <a href="/?category=ampoules-et-lotions-anti-chute" class="cat-nav-link ">
+            Ampoules et Lotions Anti-chute
+        </a>
+        
+        <a href="/?category=appareils-dentaires" class="cat-nav-link ">
+            Appareils dentaires
+        </a>
+        
+        <a href="/?category=apres-shampooing" class="cat-nav-link ">
+            Après-shampooing
+        </a>
+        
+        <a href="/?category=apres-shampooing-soin-des-cheveux" class="cat-nav-link ">
+            Après-shampooing / soin des cheveux
+        </a>
+        
+        <a href="/?category=aromatherapie" class="cat-nav-link ">
+            Aromathérapie
+        </a>
+        
+        <a href="/?category=bain-moussant-huile-sels-soins" class="cat-nav-link ">
+            Bain (moussant / huile / sels / soins)
+        </a>
+        
+        <a href="/?category=bain-de-bouche-et-soin-gencive" class="cat-nav-link ">
+            Bain de bouche et soin gencive
+        </a>
+        
+        <a href="/?category=bain-et-toilette" class="cat-nav-link ">
+            Bain et toilette
+        </a>
+        
+        <a href="/?category=beaute-parfum" class="cat-nav-link ">
+            Beauté &amp;amp; Parfum
+        </a>
+        
+        <a href="/?category=bronzage" class="cat-nav-link ">
+            Bronzage
+        </a>
+        
+        <a href="/?category=brosses-a-dents" class="cat-nav-link ">
+            Brosses à dents
+        </a>
+        
+        <a href="/?category=brosses-a-dents-enfants" class="cat-nav-link ">
+            Brosses à dents enfants
+        </a>
+        
+        <a href="/?category=brosses-a-dents-manuelles" class="cat-nav-link ">
+            Brosses à dents manuelles
+        </a>
+        
+        <a href="/?category=brosses-a-dents-specialisees" class="cat-nav-link ">
+            Brosses à dents spécialisées
+        </a>
+        
+        <a href="/?category=brosses-a-dents-electriques" class="cat-nav-link ">
+            Brosses à dents électriques
+        </a>
+        
+        <a href="/?category=bebe" class="cat-nav-link ">
+            Bébé
+        </a>
+        
+        <a href="/?category=bebe-maman" class="cat-nav-link ">
+            Bébé &amp;amp; Maman
+        </a>
+        
+        <a href="/?category=change" class="cat-nav-link ">
+            Change
+        </a>
+        
+        <a href="/?category=cheveux" class="cat-nav-link ">
+            Cheveux
+        </a>
+        
+    </div>
+</nav>
+
+<main class="container">
+    
+<style>
+/* === HOME PAGE STYLES === */
+.hero {
+    background: linear-gradient(120deg, #1a1a1a 0%, #1e2d1e 100%);
+    border: 1px solid var(--border-std);
+    border-radius: var(--radius-lg);
+    padding: 4rem 3rem;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(62,207,142,0.12) 0%, transparent 70%);
+    pointer-events: none;
+}
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--green);
+    background: rgba(62,207,142,0.08);
+    border: 1px solid var(--green-border);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 1.5rem;
+}
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--text-primary);
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+    max-width: 700px;
+}
+.hero h1 .accent { color: var(--green); }
+.hero p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 540px;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* Stats bar */
+.stats-bar {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+}
+.stat-item {}
+.stat-num {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+.stat-num span { color: var(--green); }
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Section Header */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.75rem;
+    gap: 1rem;
+}
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+}
+.section-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Product Card */
+.product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-std);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    cursor: pointer;
+}
+.product-card:hover {
+    border-color: var(--border-prm);
+    transform: translateY(-4px);
+}
+.product-card:hover .card-border-accent {
+    opacity: 1;
+}
+.card-border-accent {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--green-border);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 1;
+}
+
+.card-img-wrap {
+    background: #212121;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+}
+.card-img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+.product-card:hover .card-img { transform: scale(1.06); }
+
+.card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    border-top: 1px solid var(--border-subtle);
+}
+.card-cat {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+}
+.card-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.1px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.card-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-top: auto;
+    margin-bottom: 1rem;
+}
+.price-current { font-size: 1.25rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.3px; }
+.price-old { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; }
+.price-pct {
+    font-size: 0.72rem; font-weight: 600; color: var(--green);
+    background: rgba(62,207,142,0.1); border: 1px solid var(--green-border);
+    padding: 1px 7px; border-radius: var(--radius-pill);
+    font-family: var(--mono); text-transform: uppercase;
+}
+
+/* Empty state */
+.empty-state {
+    grid-column: 1/-1;
+    padding: 4rem 2rem;
+    text-align: center;
+    background: var(--card-bg);
+    border: 1px solid var(--border-std);
+    border-radius: var(--radius-lg);
+}
+.empty-state h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.empty-state p { color: var(--text-muted); margin-bottom: 2rem; }
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 3.5rem;
+}
+.page-btn {
+    height: 40px; min-width: 40px;
+    padding: 0 1rem;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--card-bg);
+    border: 1px solid var(--border-std);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+.page-btn:hover { border-color: var(--border-prm); color: var(--text-primary); }
+.page-btn.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #0f0f0f;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .hero { padding: 2.5rem 1.5rem; }
+    .hero h1 { font-size: 2rem; }
+    .stats-bar { gap: 1.5rem; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .card-img-wrap { height: 170px; }
+}
+@media (max-width: 420px) {
+    .product-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-tag">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+        Livraison partout au Maroc
+    </div>
+    <h1>Les Meilleurs Prix<br>en <span class="accent">Parapharmacie</span></h1>
+    <p>Crèmes, sérums, soins dermatologiques — des milliers de produits authentiques livrés en 24/48h. Paiement à la livraison.</p>
+    <div class="hero-actions">
+        <a href="/#products" class="btn btn-green">Découvrir les produits</a>
+        <a href="https://wa.me/212666562026" target="_blank" rel="noopener" class="btn btn-primary">Commander via WhatsApp</a>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+    <div class="stat-item">
+        <div class="stat-num">2<span>,656</span></div>
+        <div class="stat-label">Produits en stock</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num">149</div>
+        <div class="stat-label">Catégories</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num">24h</div>
+        <div class="stat-label">Livraison rapide</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Produits authentiques</div>
+    </div>
+</div>
+
+
+<!-- PRODUCT SECTION -->
+<section id="products">
+    
+    <div class="section-header">
+        <h2 class="section-title" id="section-title">Tous les produits</h2>
+        <span class="section-meta" id="section-meta">Chargement des produits...</span>
+    </div>
+
+    <div class="product-grid" id="product-grid">
+        <!-- populated dynamically via JS -->
+    </div>
+
+    <div class="pagination" id="pagination">
+        <!-- populated dynamically via JS -->
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        let allProducts = [];
+        const productsPerPage = 24;
+        
+        // DOM Elements
+        const grid = document.getElementById('product-grid');
+        const title = document.getElementById('section-title');
+        const meta = document.getElementById('section-meta');
+        const paginatorEl = document.getElementById('pagination');
+        const searchInput = document.getElementById('search-input');
+        
+        // Helper to get parameters
+        function getParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return {
+                q: urlParams.get('q') || '',
+                category: urlParams.get('category') || '',
+                page: parseInt(urlParams.get('page')) || 1
+            };
+        }
+        
+        // Helper to render product card HTML
+        function getProductCardHtml(product) {
+            const hasPromo = product.price && product.regular_price && (product.price < product.regular_price);
+            const imgUrl = product.image_url || '';
+            const imgTag = imgUrl 
+                ? `<img src="${imgUrl}" alt="${product.name}" loading="lazy" class="card-img">`
+                : `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#363636" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 9 4-4 4 4 4-4 4 4"/><path d="m3 15 4 4 4-4 4 4 4-4"/></svg>`;
+                
+            const catName = product.category_name || '';
+            const catHtml = catName ? `<div class="card-cat">${catName}</div>` : '';
+            const oldPriceHtml = product.regular_price && (product.regular_price > product.price)
+                ? `<span class="price-old">${product.regular_price.toFixed(2)}</span>`
+                : '';
+            const promoBadge = hasPromo ? `<div class="badge-sale">Promo</div>` : '';
+            
+            return `
+            <div class="product-card" onclick="window.location.href='/product/${product.slug}/'">
+                <div class="card-border-accent"></div>
+                ${promoBadge}
+                <a href="/product/${product.slug}/" class="card-img-wrap" title="${product.name}">
+                    ${imgTag}
+                </a>
+                <div class="card-body">
+                    ${catHtml}
+                    <a href="/product/${product.slug}/">
+                        <h3 class="card-title">${product.name}</h3>
+                    </a>
+                    <div class="card-price-row">
+                        <span class="price-current">${product.price ? product.price.toFixed(2) + ' MAD' : '—'}</span>
+                        ${oldPriceHtml}
+                    </div>
+                    <a href="/product/${product.slug}/" class="btn btn-primary btn-full">Voir le produit</a>
+                </div>
+            </div>`;
+        }
+        
+        // Main render function
+        function updateStore() {
+            const { q, category, page } = getParams();
+            
+            // Update search input value to match query
+            if (searchInput && searchInput.value !== q) {
+                searchInput.value = q;
+            }
+            
+            // Update header UI
+            if (q) {
+                title.textContent = `Résultats pour "${q}"`;
+            } else if (category) {
+                // Find category name
+                const firstWithCat = allProducts.find(p => p.category_slug === category);
+                const catName = firstWithCat ? firstWithCat.category_name : category;
+                title.textContent = `${catName}`;
+            } else {
+                title.textContent = "Tous les produits";
+            }
+            
+            // Filter
+            let filtered = allProducts;
+            if (category) {
+                filtered = filtered.filter(p => p.category_slug === category);
+            }
+            if (q) {
+                const queryLower = q.toLowerCase();
+                filtered = filtered.filter(p => p.name.toLowerCase().includes(queryLower));
+            }
+            
+            const totalProducts = filtered.length;
+            const numPages = Math.max(1, Math.ceil(totalProducts / productsPerPage));
+            const currentPage = Math.min(numPages, Math.max(1, page));
+            
+            meta.textContent = `Page ${currentPage} / ${numPages}`;
+            
+            // Slice for current page
+            const start = (currentPage - 1) * productsPerPage;
+            const pageProducts = filtered.slice(start, start + productsPerPage);
+            
+            // Render grid
+            if (pageProducts.length === 0) {
+                grid.innerHTML = `
+                <div class="empty-state">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--border-prm)" stroke-width="1.5" style="margin:0 auto 1rem;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <h3>Aucun produit trouvé</h3>
+                    <p>Modifiez vos termes de recherche ou changez de catégorie.</p>
+                    <a href="/" class="btn btn-primary nav-action-link">Retour à l'accueil</a>
+                </div>`;
+            } else {
+                grid.innerHTML = pageProducts.map(getProductCardHtml).join('');
+            }
+            
+            // Render pagination
+            let pagHtml = '';
+            if (numPages > 1) {
+                if (currentPage > 1) {
+                    const prevUrl = getSearchUrl(q, category, currentPage - 1);
+                    pagHtml += `<a href="${prevUrl}" class="page-btn nav-action-link">← Précédent</a>`;
+                }
+                pagHtml += `<div class="page-btn active">${currentPage}</div>`;
+                if (currentPage < numPages) {
+                    const nextUrl = getSearchUrl(q, category, currentPage + 1);
+                    pagHtml += `<a href="${nextUrl}" class="page-btn nav-action-link">Suivant →</a>`;
+                }
+            }
+            paginatorEl.innerHTML = pagHtml;
+            
+            // Re-bind interception on new links
+            bindInterceptors();
+            
+            // Sync active class on category nav links
+            document.querySelectorAll('.cat-nav-link').forEach(link => {
+                const href = link.getAttribute('href');
+                if (!href) return;
+                try {
+                    const linkUrl = new URL(href, window.location.origin);
+                    const linkCat = linkUrl.searchParams.get('category') || '';
+                    const linkQ = linkUrl.searchParams.get('q') || '';
+                    
+                    if (linkCat === category && linkQ === q) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                } catch(e) {}
+            });
+        }
+        
+        function getSearchUrl(q, category, page) {
+            const parts = [];
+            if (q) parts.push(`q=${encodeURIComponent(q)}`);
+            if (category) parts.push(`category=${encodeURIComponent(category)}`);
+            if (page && page > 1) parts.push(`page=${page}`);
+            return parts.length ? '?' + parts.join('&') : '/';
+        }
+        
+        // Intercept clicks to make it SPA navigation
+        function bindInterceptors() {
+            document.querySelectorAll('a.nav-action-link, a.cat-nav-link, a.logo').forEach(link => {
+                if (link.dataset.intercepted) return;
+                link.dataset.intercepted = "true";
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    if (href && (href.startsWith('/') || href.startsWith('?'))) {
+                        // Only intercept if we are on the homepage, otherwise let it navigate to /
+                        if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+                            e.preventDefault();
+                            history.pushState(null, '', href);
+                            updateStore();
+                            // Scroll to products heading
+                            const target = document.getElementById('products');
+                            if (target) target.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+        }
+        
+        // Handle form search inputs
+        const forms = document.querySelectorAll('.search-form, #mobile-search form');
+        forms.forEach(form => {
+            form.addEventListener('submit', (e) => {
+                if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+                    e.preventDefault();
+                    const input = form.querySelector('input[name="q"]');
+                    const q = input ? input.value : '';
+                    const searchUrl = getSearchUrl(q, '', 1);
+                    history.pushState(null, '', searchUrl);
+                    updateStore();
+                    // Close mobile search if open
+                    const mobileSearch = document.getElementById('mobile-search');
+                    if (mobileSearch) mobileSearch.classList.remove('open');
+                    const target = document.getElementById('products');
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Listen to back/forward browser navigation
+        window.addEventListener('popstate', () => {
+            updateStore();
+        });
+        
+        // Load products database
+        fetch('/products.json')
+            .then(response => response.json())
+            .then(data => {
+                allProducts = data;
+                updateStore();
+            })
+            .catch(err => {
+                console.error(err);
+                meta.textContent = "Erreur lors du chargement des produits.";
+            });
+    });
+    </script>
+    
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <a href="/" class="logo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3ecf8e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/><path d="M8 5h4"/><path d="M10 3v4"/></svg>
+                Para<span class="logo-dot">PasCher</span>
+            </a>
+            <p>Votre parapharmacie en ligne au Maroc. Produits authentiques, livraison rapide, paiement à la livraison.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Boutique</h4>
+            <ul>
+                <li><a href="/">Tous les produits</a></li>
+                <li><a href="/?category=soins-visage">Soins Visage</a></li>
+                <li><a href="/?category=soins-corps">Soins Corps</a></li>
+                <li><a href="/?category=cheveux">Cheveux</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Informations</h4>
+            <ul>
+                <li><a href="/a-propos/">À Propos</a></li>
+                <li><a href="/conditions-generales-de-vente/">Conditions de Vente</a></li>
+                <li><a href="/mentions-legales/">Mentions Légales</a></li>
+                <li><a href="/politique-de-confidentialite/">Confidentialité</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="https://wa.me/212666562026" target="_blank" rel="noopener">WhatsApp</a></li>
+                <li><a href="mailto:contact@parapascher.ma">Email</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 ParaPasCher – Tous droits réservés.</p>
+        <p><a href="/politique-de-confidentialite/" style="color:var(--text-muted);">Politique de confidentialité</a> · <a href="/conditions-generales-de-vente/" style="color:var(--text-muted);">CGV</a></p>
+    </div>
+</footer>
+
+<script>
+// Toggle mobile search height dynamically
+document.querySelectorAll('#mobile-search').forEach(el => {
+    const observer = new MutationObserver(() => {
+        el.style.maxHeight = el.classList.contains('open') ? el.scrollHeight + 'px' : '0';
+    });
+    observer.observe(el, { attributes: true, attributeFilter: ['class'] });
+});
+</script>
+</body>
+</html>

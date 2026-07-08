@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vichy Pureté Thermale Démaquillant Intégral 3en1 Peau Sensible | 200ml – ParaPasCher</title>
+    <meta name="description" content="PURETE THERMALE Démaquillant Intégral 3en1 offre à la fois un soin nourrissant et doux, une lotion rafraîchissante et un démaquillant délicat pour les yeu…">
+    <meta property="og:title" content="Vichy Pureté Thermale Démaquillant Intégral 3en1 Peau Sensible | 200ml – ParaPasCher">
+    <meta property="og:description" content="PURETE THERMALE Démaquillant Intégral 3en1 offre à la fois un soin nourrissant et doux, une lotion rafraîchissante et un démaquillant délicat pour les yeu…">
+    <meta property="og:image" content="https://parapascher.ma/wp-content/uploads/2025/11/vichy-purete-thermale-demaquillant-integral-3en1-peau-sensible-200ml.webp">
+    <meta property="og:url" content="http://testserver/product/vichy-purete-thermale-demaquillant-integral-3en1-peau-sensible-200ml/">
+    <meta property="og:type" content="product">
+    <link rel="canonical" href="http://testserver/product/vichy-purete-thermale-demaquillant-integral-3en1-peau-sensible-200ml/">
+
+    <!-- Google Font: Inter (closest Circular alternative via CDN) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+    <style>
+    /* === DESIGN TOKENS (Supabase-Inspired Dark Mode) === */
+    :root {
+        --page-bg:       #171717;
+        --surface:       #1c1c1c;
+        --surface-hover: #222222;
+        --card-bg:       #1e1e1e;
+        --border-subtle: #242424;
+        --border-std:    #2e2e2e;
+        --border-prm:    #363636;
+        --border-light:  #393939;
+        --text-primary:  #fafafa;
+        --text-secondary:#b4b4b4;
+        --text-muted:    #898989;
+        --green:         #3ecf8e;
+        --green-link:    #00c573;
+        --green-border:  rgba(62, 207, 142, 0.3);
+        --glass:         rgba(41, 41, 41, 0.84);
+        --radius-sm:     6px;
+        --radius-md:     8px;
+        --radius-lg:     16px;
+        --radius-pill:   9999px;
+        --font:          'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --mono:          'JetBrains Mono', 'Source Code Pro', Menlo, monospace;
+        --transition:    all 0.2s ease;
+    }
+
+    /* === RESET & BASE === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: var(--font);
+        background: var(--page-bg);
+        color: var(--text-primary);
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; transition: var(--transition); }
+    img { display: block; }
+
+    /* === NAV: TOP BAR === */
+    .nav-top {
+        background: #0f0f0f;
+        border-bottom: 1px solid var(--border-subtle);
+        position: sticky;
+        top: 0;
+        z-index: 200;
+    }
+    .nav-top-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.375rem;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+        color: var(--text-primary);
+        flex-shrink: 0;
+    }
+    .logo-dot { color: var(--green); }
+
+    /* Search */
+    .search-form {
+        flex: 1;
+        max-width: 600px;
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+    .search-form input {
+        width: 100%;
+        height: 42px;
+        padding: 0 1rem;
+        padding-right: 3.5rem;
+        background: #262626;
+        border: 1px solid var(--border-prm);
+        border-radius: var(--radius-pill);
+        font-family: var(--font);
+        font-size: 0.9rem;
+        color: var(--text-primary);
+        outline: none;
+        transition: var(--transition);
+    }
+    .search-form input::placeholder { color: var(--text-muted); }
+    .search-form input:focus {
+        border-color: var(--green);
+        background: #2a2a2a;
+        box-shadow: 0 0 0 3px var(--green-border);
+    }
+    .search-btn {
+        position: absolute;
+        right: 4px;
+        top: 4px;
+        bottom: 4px;
+        width: 38px;
+        border-radius: var(--radius-pill);
+        background: var(--green);
+        border: none;
+        color: #0f0f0f;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+    }
+    .search-btn:hover { background: #5ad9a2; }
+
+    /* Nav Actions */
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; margin-left: auto; }
+    .nav-pill-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 7px 18px;
+        background: transparent;
+        border: 1px solid var(--border-std);
+        border-radius: var(--radius-pill);
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        white-space: nowrap;
+    }
+    .nav-pill-btn:hover { border-color: var(--border-prm); color: var(--text-primary); }
+    .nav-pill-btn.green {
+        background: var(--green);
+        border-color: var(--green);
+        color: #0f0f0f;
+        font-weight: 600;
+    }
+    .nav-pill-btn.green:hover { background: #5ad9a2; }
+
+    /* === NAV: CATEGORY BAR (Amazon-style) === */
+    .nav-cats {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border-subtle);
+        position: sticky;
+        top: 64px;
+        z-index: 190;
+    }
+    .nav-cats-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        gap: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .nav-cats-inner::-webkit-scrollbar { display: none; }
+    .cat-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0 1rem;
+        height: 44px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        border-bottom: 2px solid transparent;
+        white-space: nowrap;
+        transition: var(--transition);
+        flex-shrink: 0;
+    }
+    .cat-nav-link:hover { color: var(--text-primary); border-bottom-color: var(--border-prm); }
+    .cat-nav-link.active { color: var(--green); border-bottom-color: var(--green); }
+    .cat-nav-link svg { opacity: 0.6; }
+    .cat-nav-link.active svg { opacity: 1; color: var(--green); }
+
+    /* === MAIN CONTAINER === */
+    .container {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem;
+        min-height: 60vh;
+    }
+
+    /* === CORE BUTTON === */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 8px 24px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-std);
+        background: transparent;
+        color: var(--text-primary);
+        font-family: var(--font);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    .btn:hover { border-color: var(--border-prm); background: var(--surface-hover); }
+    .btn-primary {
+        background: #0f0f0f;
+        border-color: var(--text-primary);
+        color: var(--text-primary);
+    }
+    .btn-primary:hover { background: #262626; border-color: var(--text-secondary); }
+    .btn-green {
+        background: var(--green);
+        border-color: var(--green);
+        color: #0f0f0f;
+        font-weight: 600;
+    }
+    .btn-green:hover { background: #5ad9a2; border-color: #5ad9a2; }
+    .btn-full { width: 100%; justify-content: center; }
+
+    /* === FOOTER === */
+    .footer {
+        background: #0f0f0f;
+        border-top: 1px solid var(--border-subtle);
+        margin-top: 5rem;
+    }
+    .footer-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        gap: 3rem;
+    }
+    .footer-brand .logo { font-size: 1.25rem; margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; max-width: 260px; }
+    .footer-col h4 {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+        font-family: var(--mono);
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul li a { font-size: 0.875rem; color: var(--text-secondary); }
+    .footer-col ul li a:hover { color: var(--green-link); }
+    .footer-bottom {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 1.5rem 2rem;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* === BADGE === */
+    .badge-sale {
+        position: absolute; top: 0.75rem; right: 0.75rem; z-index: 5;
+        background: #c0392b; color: #fff;
+        padding: 2px 10px; border-radius: var(--radius-pill);
+        font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+    }
+
+    /* === MOBILE NAV TOGGLE === */
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: 1px solid var(--border-std);
+        border-radius: var(--radius-sm);
+        color: var(--text-secondary);
+        padding: 6px 10px;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+    .mobile-search-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text-secondary);
+        cursor: pointer;
+        padding: 6px;
+    }
+
+    @media (max-width: 768px) {
+        .nav-top-inner { padding: 0 1rem; gap: 0.75rem; }
+        .search-form { display: none; }
+        .mobile-search-btn { display: flex; }
+        .mobile-menu-btn { display: flex; align-items: center; gap: 0.25rem; font-size: 0.8rem; }
+        .nav-actions .nav-pill-btn:not(.green) { display: none; }
+        .nav-cats-inner { padding: 0 1rem; }
+        .container { padding: 1.5rem 1rem; }
+        .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .footer-brand { grid-column: 1 / -1; }
+    }
+    </style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="nav-top">
+    <div class="nav-top-inner">
+        <a href="/" class="logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3ecf8e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/><path d="M8 5h4"/><path d="M10 3v4"/></svg>
+            Para<span class="logo-dot">PasCher</span>
+        </a>
+
+        <form class="search-form" action="/" method="GET">
+            <input type="text" name="q" placeholder="Rechercher crème, sérum, shampoing..." value="" id="search-input">
+            <button type="submit" class="search-btn" aria-label="Chercher">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+        </form>
+
+        <button class="mobile-search-btn" onclick="document.getElementById('mobile-search').classList.toggle('open')" aria-label="Rechercher">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <div class="nav-actions">
+            <a href="https://wa.me/212666562026" target="_blank" rel="noopener" class="nav-pill-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                WhatsApp
+            </a>
+            <a href="/" class="nav-pill-btn green">Commander</a>
+        </div>
+    </div>
+    <!-- Mobile Search Bar -->
+    <div id="mobile-search" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease;background:#0f0f0f;border-top:1px solid var(--border-subtle);">
+        <form action="/" method="GET" style="padding:0.75rem 1rem;">
+            <div style="position:relative;">
+                <input type="text" name="q" placeholder="Rechercher..." value="" style="width:100%;height:40px;padding:0 1rem;padding-right:3rem;background:#262626;border:1px solid var(--border-prm);border-radius:var(--radius-pill);color:var(--text-primary);font-family:var(--font);font-size:0.9rem;outline:none;">
+                <button type="submit" style="position:absolute;right:4px;top:4px;bottom:4px;width:34px;border-radius:var(--radius-pill);background:var(--green);border:none;color:#0f0f0f;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</nav>
+
+<!-- CATEGORY NAV BAR -->
+<nav class="nav-cats">
+    <div class="nav-cats-inner">
+        <a href="/" class="cat-nav-link active">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Tout
+        </a>
+        
+        <a href="/?category=accessoires-sante" class="cat-nav-link ">
+            Accessoires santé
+        </a>
+        
+        <a href="/?category=ampoules-et-lotions-anti-chute" class="cat-nav-link ">
+            Ampoules et Lotions Anti-chute
+        </a>
+        
+        <a href="/?category=appareils-dentaires" class="cat-nav-link ">
+            Appareils dentaires
+        </a>
+        
+        <a href="/?category=apres-shampooing" class="cat-nav-link ">
+            Après-shampooing
+        </a>
+        
+        <a href="/?category=apres-shampooing-soin-des-cheveux" class="cat-nav-link ">
+            Après-shampooing / soin des cheveux
+        </a>
+        
+        <a href="/?category=aromatherapie" class="cat-nav-link ">
+            Aromathérapie
+        </a>
+        
+        <a href="/?category=bain-moussant-huile-sels-soins" class="cat-nav-link ">
+            Bain (moussant / huile / sels / soins)
+        </a>
+        
+        <a href="/?category=bain-de-bouche-et-soin-gencive" class="cat-nav-link ">
+            Bain de bouche et soin gencive
+        </a>
+        
+        <a href="/?category=bain-et-toilette" class="cat-nav-link ">
+            Bain et toilette
+        </a>
+        
+        <a href="/?category=beaute-parfum" class="cat-nav-link ">
+            Beauté &amp;amp; Parfum
+        </a>
+        
+        <a href="/?category=bronzage" class="cat-nav-link ">
+            Bronzage
+        </a>
+        
+        <a href="/?category=brosses-a-dents" class="cat-nav-link ">
+            Brosses à dents
+        </a>
+        
+        <a href="/?category=brosses-a-dents-enfants" class="cat-nav-link ">
+            Brosses à dents enfants
+        </a>
+        
+        <a href="/?category=brosses-a-dents-manuelles" class="cat-nav-link ">
+            Brosses à dents manuelles
+        </a>
+        
+        <a href="/?category=brosses-a-dents-specialisees" class="cat-nav-link ">
+            Brosses à dents spécialisées
+        </a>
+        
+        <a href="/?category=brosses-a-dents-electriques" class="cat-nav-link ">
+            Brosses à dents électriques
+        </a>
+        
+        <a href="/?category=bebe" class="cat-nav-link ">
+            Bébé
+        </a>
+        
+        <a href="/?category=bebe-maman" class="cat-nav-link ">
+            Bébé &amp;amp; Maman
+        </a>
+        
+        <a href="/?category=change" class="cat-nav-link ">
+            Change
+        </a>
+        
+        <a href="/?category=cheveux" class="cat-nav-link ">
+            Cheveux
+        </a>
+        
+    </div>
+</nav>
+
+<main class="container">
+    
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Vichy Pureté Thermale Démaquillant Intégral 3en1 Peau Sensible | 200ml",
+  "image": "https://parapascher.ma/wp-content/uploads/2025/11/vichy-purete-thermale-demaquillant-integral-3en1-peau-sensible-200ml.webp",
+  "description": "PURETE THERMALE Démaquillant Intégral 3en1 offre à la fois un soin nourrissant et doux, une lotion rafraîchissante et un démaquillant délicat pour les yeux.\u000A• Besoin : Démaquiller | Nettoyer | Peaux sensibles.\u000A• Ingrédients Clés : Captelae pour purifier des impuretés et particules de pollution.\u000A• Sécurité : Hypoallergénique | Sans Parabène | Convient aux porteuses de lentilles.\u000A• Utilisation : Appliquer à l\u0026rsquo\u003Baide d\u0026rsquo\u003Bun coton sur le visage et les yeux, sans rincer.",
+  "offers": {
+    "@type": "Offer",
+    "url": "http://testserver/product/vichy-purete-thermale-demaquillant-integral-3en1-peau-sensible-200ml/",
+    "priceCurrency": "MAD",
+    "price": "140.23",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+</script>
+
+<style>
+/* === PRODUCT DETAIL === */
+.breadcrumbs {
+    display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+    font-size: 0.8rem; color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px;
+}
+.breadcrumbs a { color: var(--green-link); }
+.breadcrumbs a:hover { color: var(--green); }
+.bc-sep { color: var(--border-prm); }
+
+.product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-bottom: 4rem;
+}
+
+/* Gallery */
+.gallery-wrap {
+    position: sticky;
+    top: calc(64px + 44px + 2rem);
+    background: #1e1e1e;
+    border: 1px solid var(--border-std);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.gallery-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 380px;
+    position: relative;
+}
+.gallery-main img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.viewers-pill {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    display: flex; align-items: center; gap: 0.4rem;
+    background: rgba(41,41,41,0.84);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-std);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+.viewers-dot { width: 6px; height: 6px; background: #ef4444; border-radius: 50%; animation: blink 1.5s infinite; }
+@keyframes blink { 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
+
+/* Details */
+.product-details { display: flex; flex-direction: column; }
+.product-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.pbadge {
+    font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px;
+    padding: 3px 10px; border-radius: var(--radius-pill);
+    border: 1px solid var(--border-std); color: var(--text-muted);
+}
+.pbadge.green { color: var(--green); background: rgba(62,207,142,0.08); border-color: var(--green-border); }
+
+.product-title {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin-bottom: 1rem;
+}
+
+/* Star Row */
+.stars-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+.stars { display: flex; gap: 2px; }
+.stars svg { width: 16px; height: 16px; fill: #f59e0b; }
+.stars-text { font-size: 0.85rem; color: var(--text-muted); }
+.stars-link { font-size: 0.85rem; color: var(--green-link); }
+
+/* Price */
+.price-section { padding: 1.5rem 0; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); margin-bottom: 1.75rem; }
+.price-main { font-size: 2.5rem; font-weight: 700; color: var(--text-primary); letter-spacing: -1px; }
+.price-old-row { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
+.price-old-val { font-size: 1rem; color: var(--text-muted); text-decoration: line-through; }
+.saved-badge {
+    font-size: 0.72rem; font-weight: 600;
+    color: var(--green); background: rgba(62,207,142,0.1); border: 1px solid var(--green-border);
+    padding: 2px 8px; border-radius: var(--radius-pill); font-family: var(--mono); text-transform: uppercase;
+}
+
+/* Description */
+.desc-block { margin-bottom: 2rem; }
+.desc-block h4 { font-size: 0.75rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 0.75rem; }
+.desc-content { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
+.desc-content ul { padding-left: 1.25rem; margin-top: 0.5rem; }
+.desc-content li { margin-bottom: 0.4rem; }
+
+/* Checkout Panel */
+.checkout-panel {
+    background: #1a1a1a;
+    border: 1px solid var(--border-std);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+}
+.checkout-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+.checkout-title { font-size: 1.125rem; font-weight: 600; color: var(--text-primary); }
+.wa-icon { color: #25D366; }
+.checkout-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.75rem; line-height: 1.5; }
+
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+    display: block; font-size: 0.8rem; font-weight: 500;
+    color: var(--text-secondary); margin-bottom: 0.4rem;
+    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px;
+}
+.form-group input {
+    width: 100%; padding: 0.75rem 1rem;
+    background: #262626; border: 1px solid var(--border-std); border-radius: var(--radius-sm);
+    color: var(--text-primary); font-family: var(--font); font-size: 0.95rem;
+    outline: none; transition: var(--transition);
+}
+.form-group input:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-border); background: #2c2c2c; }
+.form-group input::placeholder { color: var(--text-muted); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.btn-submit {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--green);
+    border: 1px solid var(--green);
+    border-radius: var(--radius-sm);
+    color: #0f0f0f;
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    transition: var(--transition);
+}
+.btn-submit:hover { background: #5ad9a2; }
+.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Trust bar */
+.trust-bar {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-subtle);
+    flex-wrap: wrap;
+}
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+.trust-item svg { color: var(--green); }
+
+/* === REVIEWS SECTION === */
+.reviews-section { margin-top: 5rem; }
+.reviews-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.reviews-title { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.3px; }
+.score-chip {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.3);
+    padding: 6px 14px; border-radius: var(--radius-pill);
+    font-weight: 700; color: #f59e0b; font-size: 0.95rem;
+}
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+.review-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-std);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+}
+.review-card:hover { border-color: var(--border-prm); }
+.review-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+.reviewer-row { display: flex; align-items: center; gap: 0.75rem; }
+.avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: #2a2a2a; border: 1px solid var(--border-prm);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem; color: var(--green); flex-shrink: 0;
+}
+.reviewer-name { font-weight: 600; font-size: 0.95rem; color: var(--text-primary); }
+.reviewer-city { font-size: 0.78rem; color: var(--text-muted); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.1rem; }
+.review-stars { display: flex; gap: 2px; }
+.review-stars svg { width: 14px; height: 14px; fill: #f59e0b; }
+.verified-badge {
+    display: flex; align-items: center; gap: 0.3rem;
+    font-size: 0.72rem; color: var(--green); font-family: var(--mono);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.75rem;
+}
+.review-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+
+/* === SALES TOAST === */
+.sales-toast {
+    position: fixed; bottom: 2rem; left: -400px; z-index: 500;
+    background: var(--card-bg); border: 1px solid var(--border-std);
+    border-radius: var(--radius-md); padding: 1rem 1.25rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    display: flex; align-items: center; gap: 1rem; width: 310px;
+    transition: left 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sales-toast.show { left: 1.5rem; }
+.toast-img { width: 52px; height: 52px; border-radius: var(--radius-sm); object-fit: cover; border: 1px solid var(--border-std); flex-shrink: 0; }
+.toast-body p { margin: 0; }
+.toast-name { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); }
+.toast-action { font-size: 0.8rem; color: var(--text-secondary); }
+.toast-time { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem; font-family: var(--mono); }
+
+@media (max-width: 900px) {
+    .product-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .gallery-wrap { position: static; }
+    .gallery-main { height: 280px; }
+    .form-row { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .sales-toast { bottom: 1rem; left: 1rem; right: 1rem; width: auto; }
+    .sales-toast.show { left: 1rem; }
+}
+</style>
+
+<!-- Breadcrumbs -->
+<nav class="breadcrumbs" aria-label="Fil d'Ariane">
+    <a href="/">Accueil</a>
+    <span class="bc-sep">›</span>
+    
+        <a href="/?category=soins-visage">Soins Visage</a>
+        <span class="bc-sep">›</span>
+    
+    <span style="color:var(--text-secondary);">Vichy Pureté Thermale Démaquillant Intégral …</span>
+</nav>
+
+<div class="product-layout">
+    <!-- Gallery -->
+    <div class="gallery-wrap">
+        <div class="gallery-main">
+            <div class="viewers-pill">
+                <span class="viewers-dot"></span>
+                <span id="viewers-num">12</span> personnes regardent
+            </div>
+            
+                <img src="https://parapascher.ma/wp-content/uploads/2025/11/vichy-purete-thermale-demaquillant-integral-3en1-peau-sensible-200ml.webp" alt="Vichy Pureté Thermale Démaquillant Intégral 3en1 Peau Sensible | 200ml">
+            
+        </div>
+    </div>
+
+    <!-- Details -->
+    <div class="product-details">
+        <div class="product-badges">
+            
+                <span class="pbadge green">Soins Visage</span>
+            
+                <span class="pbadge green">Promo</span>
+            
+                <span class="pbadge green">Démaquillants - Nettoyants Visage</span>
+            
+                <span class="pbadge green">Gel - Crème - Huile</span>
+            
+            <span class="pbadge">En stock</span>
+            
+                <span class="pbadge green">Offre Spéciale</span>
+            
+        </div>
+
+        <h1 class="product-title">Vichy Pureté Thermale Démaquillant Intégral 3en1 Peau Sensible | 200ml</h1>
+
+        <div class="stars-row">
+            <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <span class="stars-text" id="review-count-display"></span>
+            <a href="#reviews" class="stars-link">Voir les avis</a>
+        </div>
+
+        <div class="price-section">
+            <div class="price-main">140.23 MAD</div>
+            
+            <div class="price-old-row">
+                <span class="price-old-val">147.61 MAD</span>
+                <span class="saved-badge" id="pct-badge"></span>
+            </div>
+            
+        </div>
+
+        
+        <div class="desc-block">
+            <h4>Description</h4>
+            <div class="desc-content"><p>PURETE THERMALE Démaquillant Intégral 3en1 offre à la fois un soin nourrissant et doux, une lotion rafraîchissante et un démaquillant délicat pour les yeux.<br />
+• Besoin : Démaquiller | Nettoyer | Peaux sensibles.<br />
+• Ingrédients Clés : Captelae pour purifier des impuretés et particules de pollution.<br />
+• Sécurité : Hypoallergénique | Sans Parabène | Convient aux porteuses de lentilles.<br />
+• Utilisation : Appliquer à l&rsquo;aide d&rsquo;un coton sur le visage et les yeux, sans rincer.</p></div>
+        </div>
+        
+
+        <!-- Fast Checkout -->
+        <div class="checkout-panel">
+            <div class="checkout-header">
+                <svg class="wa-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <span class="checkout-title">Commandez via WhatsApp</span>
+            </div>
+            <p class="checkout-sub">Remplissez vos informations et confirmez. Paiement à la livraison partout au Maroc.</p>
+
+            <form id="checkoutForm">
+                <input type="hidden" name="csrfmiddlewaretoken" value="uqMM5tHQ8ObomCCkY6zuIG4xwJwVB7jrgJO2KMlZBZqTzY12zf2WOJFFyJYAZDiG">
+                <input type="hidden" name="product_id" value="1228">
+                <div class="form-group">
+                    <label>Nom Complet</label>
+                    <input type="text" name="name" required placeholder="Ex: Brahim Alaoui">
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" name="phone" required placeholder="06 XX XX XX XX">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ville</label>
+                        <input type="text" name="city" required placeholder="Casablanca">
+                    </div>
+                    <div class="form-group">
+                        <label>Adresse</label>
+                        <input type="text" name="address" required placeholder="Quartier, Rue, N°...">
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit" id="submit-btn">
+                    Valider la commande
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+            </form>
+
+            <div class="trust-bar">
+                <span class="trust-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Paiement à la livraison
+                </span>
+                <span class="trust-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Livraison 24–48h
+                </span>
+                <span class="trust-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    Produit authentique
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reviews -->
+<section class="reviews-section" id="reviews">
+    <div class="reviews-header">
+        <h2 class="reviews-title">Avis clients vérifiés</h2>
+        <div class="score-chip">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span id="score-display">4.9/5</span>
+        </div>
+    </div>
+    <div id="reviews-grid" class="reviews-grid"></div>
+</section>
+
+<!-- Sales Toast -->
+<div id="sales-toast" class="sales-toast">
+    <img src="https://parapascher.ma/wp-content/uploads/2025/11/vichy-purete-thermale-demaquillant-integral-3en1-peau-sensible-200ml.webp" alt="Product" class="toast-img">
+    <div class="toast-body">
+        <p class="toast-name"><span id="toast-name"></span> de <span id="toast-city"></span></p>
+        <p class="toast-action">Vient d'acheter cet article !</p>
+        <p class="toast-time">Il y a <span id="toast-time"></span></p>
+    </div>
+</div>
+
+<script>
+// Checkout Form
+document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = 'Redirection...';
+
+    const name = this.querySelector('input[name="name"]').value;
+    const phone = this.querySelector('input[name="phone"]').value;
+    const city = this.querySelector('input[name="city"]').value;
+    const address = this.querySelector('input[name="address"]').value;
+
+    const productName = "Vichy Pureté Thermale Démaquillant Intégral 3en1 Peau Sensible | 200ml";
+    const productPrice = 140.23;
+    const productRegularPrice = 147.61;
+    const whatsappNumber = "212666562026";
+
+    const total = productPrice !== null ? productPrice : (productRegularPrice !== null ? productRegularPrice : 0);
+
+    const msg = `Bonjour, je souhaite commander:\n- 1x ${productName}\n\nInfos:\nNom: ${name}\nTél: ${phone}\nVille: ${city}\nAdresse: ${address}\nTotal: ${total} MAD`;
+    const encodedMsg = encodeURIComponent(msg);
+    const waLink = `https://wa.me/${whatsappNumber}?text=${encodedMsg}`;
+    
+    window.location.href = waLink;
+});
+
+// Seeded Social Proof
+const PID = 1228;
+const PRICE = 140.23;
+const REG   = 147.61;
+
+function rnd(s) { return (Math.sin(s) * 43758.5453123 % 1 + 1) % 1; }
+function pick(arr, s) { return arr[Math.floor(rnd(s) * arr.length)]; }
+
+const NAMES   = ["Fatima","Youssef","Khadija","Amina","Karim","Zineb","Omar","Sara","Hassan","Salma","Imane","Mehdi","Nora","Anas","Layla","Rachid"];
+const CITIES  = ["Casablanca","Rabat","Marrakech","Tanger","Agadir","Fès","Meknès","Oujda","Tétouan","Kénitra","Salé","Mohammedia"];
+const REVIEWS = [
+    "Produit excellent, livraison rapide en 24h. Je recommande ParaPasCher !",
+    "Qualité irréprochable, exactement comme décrit. Très satisfaite.",
+    "Meilleur prix que j'ai trouvé au Maroc. Produit 100% authentique.",
+    "Service impeccable, emballage soigné et produit conforme. Merci !",
+    "Je commande régulièrement ici. Toujours fiable et rapide.",
+    "Livraison impressionnante, j'ai reçu ma commande le lendemain.",
+    "Produit original, je suis cliente fidèle depuis plusieurs mois.",
+];
+
+const numReviews = Math.floor(rnd(PID+1)*3)+3;
+document.getElementById('review-count-display').textContent = `${numReviews*14} avis`;
+
+// Calculate discount
+if (PRICE > 0 && REG > 0 && REG > PRICE) {
+    const pct = Math.round((1 - PRICE/REG)*100);
+    const el = document.getElementById('pct-badge');
+    if (el) el.textContent = `-${pct}% d'économie`;
+}
+
+// Reviews
+let revHtml = '';
+for (let i=0; i<numReviews; i++) {
+    const s = PID + i*17;
+    const name = pick(NAMES, s);
+    const city = pick(CITIES, s+1);
+    const text = pick(REVIEWS, s+2);
+    const stars = rnd(s+3) > 0.8 && i>0 ? 4 : 5;
+    const starsHtml = Array(stars).fill('<svg width="14" height="14" fill="#f59e0b" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>').join('');
+    revHtml += `<div class="review-card">
+        <div class="review-top">
+            <div class="reviewer-row"><div class="avatar">${name[0]}</div><div><div class="reviewer-name">${name}</div><div class="reviewer-city">${city}</div></div></div>
+            <div class="review-stars">${starsHtml}</div>
+        </div>
+        <div class="verified-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Acheteur vérifié</div>
+        <div class="review-text">"${text}"</div>
+    </div>`;
+}
+document.getElementById('reviews-grid').innerHTML = revHtml;
+
+// Live viewers
+document.getElementById('viewers-num').textContent = Math.floor(rnd(PID+7)*22)+8;
+
+// Sales Toast
+setTimeout(function showToast() {
+    const name = NAMES[Math.floor(Math.random()*NAMES.length)];
+    const city = CITIES[Math.floor(Math.random()*CITIES.length)];
+    const t = Math.floor(Math.random()*55)+3;
+    document.getElementById('toast-name').textContent = name;
+    document.getElementById('toast-city').textContent = city;
+    document.getElementById('toast-time').textContent = t + ' min';
+    const toast = document.getElementById('sales-toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 5000);
+    setTimeout(showToast, 28000);
+}, 5000);
+</script>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <a href="/" class="logo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3ecf8e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/><path d="M8 5h4"/><path d="M10 3v4"/></svg>
+                Para<span class="logo-dot">PasCher</span>
+            </a>
+            <p>Votre parapharmacie en ligne au Maroc. Produits authentiques, livraison rapide, paiement à la livraison.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Boutique</h4>
+            <ul>
+                <li><a href="/">Tous les produits</a></li>
+                <li><a href="/?category=soins-visage">Soins Visage</a></li>
+                <li><a href="/?category=soins-corps">Soins Corps</a></li>
+                <li><a href="/?category=cheveux">Cheveux</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Informations</h4>
+            <ul>
+                <li><a href="/a-propos/">À Propos</a></li>
+                <li><a href="/conditions-generales-de-vente/">Conditions de Vente</a></li>
+                <li><a href="/mentions-legales/">Mentions Légales</a></li>
+                <li><a href="/politique-de-confidentialite/">Confidentialité</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="https://wa.me/212666562026" target="_blank" rel="noopener">WhatsApp</a></li>
+                <li><a href="mailto:contact@parapascher.ma">Email</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 ParaPasCher – Tous droits réservés.</p>
+        <p><a href="/politique-de-confidentialite/" style="color:var(--text-muted);">Politique de confidentialité</a> · <a href="/conditions-generales-de-vente/" style="color:var(--text-muted);">CGV</a></p>
+    </div>
+</footer>
+
+<script>
+// Toggle mobile search height dynamically
+document.querySelectorAll('#mobile-search').forEach(el => {
+    const observer = new MutationObserver(() => {
+        el.style.maxHeight = el.classList.contains('open') ? el.scrollHeight + 'px' : '0';
+    });
+    observer.observe(el, { attributes: true, attributeFilter: ['class'] });
+});
+</script>
+</body>
+</html>
